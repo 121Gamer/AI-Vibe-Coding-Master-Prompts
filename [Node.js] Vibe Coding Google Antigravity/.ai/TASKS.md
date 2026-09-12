@@ -7,10 +7,13 @@
 - [x] Integrate Karpathy Skills (Behavioral Guardrails).
 - [x] Setup ADRs (`.ai/adrs/`) system for architectural memory.
 - [x] Configure transparent execution rules for terminal commands.
-- [x] Root `CLAUDE.md` configuration for Claude CLI handoff.
+- [x] Root `CLAUDE.md` configuration for AI Fleet orchestration (Άβαρις, Δαίδαλος, Hermes).
+- [x] Connect Layer 2 Cognitive Memory (`meta-memory` MCP at `https://meta.axionize.com/mcp`).
+- [x] Configure SigMap code intelligence & compressed AST indexing (`gen-context.config.json`).
+- [x] Setup Semantic Versioning & Conventional Commits contract (`.releaserc.json`, `Release_Versioning.md`).
 
 ## 🚀 Phase 1: Project Initialization (Next Actions)
-- [x] Run `/init` in Antigravity to load the Vault.
+- [ ] Run `/init` in Antigravity to load the Vault.
 - [ ] Initialize Expo app and install core dependencies (`package.json`).
 - [ ] Execute `npx autoskills` to fetch latest context.
 - [ ] Setup Fallow (or equivalent) to prevent AI code slop.

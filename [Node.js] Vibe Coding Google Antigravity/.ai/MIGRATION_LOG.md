@@ -84,3 +84,38 @@
 ### 6. Karpathy Guidelines & CLAUDE.md
 * **Karpathy Skills:** Επιβάλλουν χειρουργικές αλλαγές (surgical changes), απλότητα (simplicity first) και goal-driven execution (looping με βάση επιτυχώς εκτελεσμένα tests).
 * **CLAUDE.md (Root Level):** Λειτουργεί ως ο "Φάρος" για το Claude CLI. Μέσω της εντολής `/init`, συνδέει αυτόματα οποιονδήποτε εξωτερικό agent απευθείας με τη βαθιά γνώμη του Vault μας στο `.ai/` φάκελο, καθιστώντας το setup μας απόλυτα φορητό και ανεξάρτητο από IDEs.
+
+---
+
+## 4. THE EVOLUTION TO AI FLEET & DUAL-LAYER COGNITIVE ARCHITECTURE (September 12, 2026)
+
+Καθώς το Antigravity αναπτύχθηκε σε περιβάλλον πολλαπλών αυτόνομων agents (AI Fleet), η αρχιτεκτονική εξελίχθηκε σε **Δύο Επίπεδα Γνωστικής Μνήμης (Dual-Layer Cognitive Memory)**:
+
+```
+                           ┌──────────────────────────────────────────────┐
+                           │          ANTIGRAVITY ARCHITECTURE            │
+                           └──────────────────────┬───────────────────────┘
+                                                  │
+                ┌─────────────────────────────────┼─────────────────────────────────┐
+                ▼                                 ▼                                 ▼
+    ┌─────────────────────────┐       ┌─────────────────────────┐       ┌─────────────────────────┐
+    │   MECHANICAL WALLS      │       │   BEHAVIORAL RULES      │       │ COGNITIVE & META-MEMORY │
+    ├─────────────────────────┤       ├─────────────────────────┤       ├─────────────────────────┤
+    │ • Linter Build Breaks   │       │ • Karpathy Guidelines   │       │ • [L1] Context & Tasks  │
+    │ • Strict Boundaries     │       │ • Think Before Coding   │       │ • [L1] SigMap Signatures│
+    │ • Pure DI Enforcement   │       │ • Surgical Edits Only   │       │ • [L2] Meta-Memory MCP  │
+    │ • SemVer Release Gates  │       │ • Transparent Logging   │       │ • [L2] Fleet Sync Log   │
+    └─────────────────────────┘       └─────────────────────────┘       └─────────────────────────┘
+```
+
+### 1. AI Fleet Topology & Layer 2 Shared Brain
+* **AI Fleet Agents:** Άβαρις (AntiGravity / Gemini Agent), Δαίδαλος (Claude Code), και Hermes Agent.
+* **Shared Brain (`meta-memory` MCP):** Σύνδεση με το κεντρικό endpoint `https://meta.axionize.com/mcp`. Κατά το `/init` ο agent διαβάζει τα τελευταία handoffs (`read_conversation`), και κατά το `/finish` καταγράφει το status (`log_conversation`, `store_memory`).
+
+### 2. SigMap Code Intelligence (Ask-First Policy)
+* Ενσωμάτωση του **SigMap MCP** (`gen-context.config.json`) για συμπιεσμένη ευρετηρίαση AST υπογραφών με στρατηγική hot/cold σε σταθερό προϋπολογισμό 12.000 tokens (92% μείωση κατανάλωσης context tokens).
+
+### 3. Automated Semantic Versioning (SemVer Contract)
+* Εισαγωγή του συμβολαίου εκδόσεων ([Release_Versioning.md](file:///e:/Dev/AI-Vibe-Coding-Master-Prompts/%5BNode.js%5D%20Vibe%20Coding%20Google%20Antigravity/Release_Versioning.md)) και του `.releaserc.json`.
+* Αποκλειστική παραγωγή εκδόσεων μέσω Conventional Commits (`feat:`, `fix:`) από το αυτοματοποιημένο CI/CD pipeline, χωρίς χειροκίνητη αλλαγή εκδόσεων.
+

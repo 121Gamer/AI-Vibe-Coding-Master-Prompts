@@ -1,6 +1,7 @@
 # Active Tasks — Python Enterprise Project
 
 ## Backlog
+- [ ] Run `/init` in Antigravity to load Vault and sync with Fleet Meta-Memory
 - [ ] Initialize repository and configure `pyproject.toml`
 - [ ] Setup external virtual environment (`uv` / `%LOCALAPPDATA%\uvenvs\...`)
 - [ ] Implement core Pydantic schemas in `src/domain/`
