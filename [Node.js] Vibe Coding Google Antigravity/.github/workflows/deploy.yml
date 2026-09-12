@@ -1,0 +1,94 @@
+name: Deploy & Release
+
+on:
+  push:
+    branches: [master, main]
+
+concurrency:
+  group: deploy
+  cancel-in-progress: true
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      # fetch-depth: 0 — git describe needs the full tag history. A shallow
+      # clone sees no tags and reports every build as v0.0.0.
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      # Node 24 matching modern dev environment — ensures lockfile consistency.
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+
+      - run: npm ci
+
+      - run: npm run lint
+
+      - run: npm run typecheck
+
+      - run: npm test
+
+      # Release identity shown in the app:
+      # build = this workflow's run number, plus the commit SHA, plus the SemVer
+      # release this commit descends from (e.g. "v1.2.0+3 (1a84e0e)").
+      - name: Compute release identity from the git tag
+        id: release_id
+        run: echo "describe=$(git describe --tags --long 2>/dev/null || echo '')" >> "$GITHUB_OUTPUT"
+
+      - run: npm run build:web
+        env:
+          EXPO_PUBLIC_BUILD_NUMBER: ${{ github.run_number }}
+          EXPO_PUBLIC_COMMIT_SHA: ${{ github.sha }}
+          EXPO_PUBLIC_RELEASE: ${{ steps.release_id.outputs.describe }}
+
+      # Deployed alongside the bundle. Open tabs can poll it to detect updates.
+      - name: Stamp version.json for in-app update checking
+        run: |
+          printf '{"build":%s,"sha":"%s","deployedAt":"%s"}' "${{ github.run_number }}" "${{ github.sha }}" "$(date -u +%FT%TZ)" > dist/version.json
+
+      - name: Write service account key
+        if: env.FIREBASE_SERVICE_ACCOUNT != ''
+        run: printf '%s' "$FIREBASE_SERVICE_ACCOUNT" > "$RUNNER_TEMP/sa.json"
+        env:
+          FIREBASE_SERVICE_ACCOUNT: ${{ secrets.FIREBASE_SERVICE_ACCOUNT }}
+
+      - name: Deploy to Hosting / Cloud
+        if: env.FIREBASE_SERVICE_ACCOUNT != ''
+        run: npx firebase-tools deploy --only hosting --non-interactive
+        env:
+          GOOGLE_APPLICATION_CREDENTIALS: ${{ runner.temp }}/sa.json
+
+  # 🏷️ SemVer from Conventional Commits.
+  # Gated on `needs: deploy`, so a tag only ever exists for a commit that cleared
+  # all test & build checks AND successfully deployed.
+  release:
+    needs: deploy
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write # create the tag, the GitHub Release, and push the bump commit
+      issues: write
+      pull-requests: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0 # semantic-release must read every commit since the last tag
+          persist-credentials: true
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+
+      # Run via npx -p, NOT from devDependencies, to keep CI-only tooling out of package-lock.json.
+      - name: semantic-release (analyze → bump → tag → GitHub Release)
+        run: |
+          npx -p semantic-release@24 \
+              -p @semantic-release/changelog@6 \
+              -p @semantic-release/exec@6 \
+              -p @semantic-release/git@10 \
+              semantic-release
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}

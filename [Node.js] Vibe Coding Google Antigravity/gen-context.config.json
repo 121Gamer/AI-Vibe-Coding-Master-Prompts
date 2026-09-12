@@ -1,0 +1,23 @@
+{
+  "$schema": "https://raw.githubusercontent.com/sigmap-ai/sigmap/main/schema.json",
+  "strategy": "hot-cold",
+  "budgetTokens": 12000,
+  "include": [
+    "src/**/*.{ts,tsx}",
+    ".ai/**/*.md",
+    "scripts/**/*.{js,ts}"
+  ],
+  "exclude": [
+    "node_modules/**",
+    "dist/**",
+    ".expo/**",
+    "**/*.test.{ts,tsx}",
+    "**/*.spec.{ts,tsx}"
+  ],
+  "hotPatterns": [
+    "src/use-cases/**",
+    "src/services/**",
+    "src/shared/**",
+    ".ai/CODER_GUIDELINES.md"
+  ]
+}
