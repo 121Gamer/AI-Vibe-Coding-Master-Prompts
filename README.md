@@ -38,7 +38,7 @@
 |---|---|---|
 | [`The Vault (Agnostic of Stack).md`](The%20Vault%20%28Agnostic%20of%20Stack%29.md) | **Agnostic Core Blueprint** | Ανεξάρτητο τεχνολογίας — το βασικό schema για κάθε `.ai/` φάκελο |
 | [`[Node.js] Vibe Coding Google Antigravity/`]([Node.js]%20Vibe%20Coding%20Google%20Antigravity/) | **Mobile & Web 2026 Template** | Expo SDK 54, React 19, Node 24, Zustand 5, TanStack Query 5, NativeWind v4, Firebase |
-| [`[Python] Vibe Coding Google Antigravity/`]([Python]%20Vibe%20Coding%20Google%20Antigravity/) | **Enterprise Backend & Automation** | Python 3.11/3.12, Flask, Waitress WSGI, NSSM, Windows Server 2022, SQLite, Excel/Jira/IMAP parsers |
+| [`[Python] Vibe Coding Google Antigravity/`]([Python]%20Vibe%20Coding%20Google%20Antigravity/) | **Enterprise Backend & Automation** | Python 3.11/3.12, Flask, Waitress WSGI, NSSM, Windows Server 2022, SQLite, Excel/Jira/IMAP parsers · προαιρετικό desktop UI με **Flet 1.0** (`.ai/MODULE_FLET_UI.md`, `scaffolds/flet-desktop/`) |
 | [`External Recipes & Playbooks/`](External%20Recipes%20&%20Playbooks/) | **Community Recipes & Playbooks** | Εξωτερικές μεθοδολογίες για μελέτη & cross-pollination (π.χ. JS Mastery / Ghost AI 6-File Context) |
 
 ---

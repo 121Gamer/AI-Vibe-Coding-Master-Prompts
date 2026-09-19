@@ -1,0 +1,21 @@
+# Python
+__pycache__/
+*.py[cod]
+
+# Virtual environments (launchers keep the venv in %LOCALAPPDATA%)
+.venv/
+venv/
+
+# Secrets - settings live in %LOCALAPPDATA%\<app>\settings.env (rule F6)
+.env
+
+# Tool caches
+.mypy_cache/
+.ruff_cache/
+.pytest_cache/
+
+# Flet / packaging output
+.flet/
+build/
+dist/
+*.spec

@@ -1,0 +1,12 @@
+{
+  "mcpServers": {
+    "flet": {
+      "command": "uvx",
+      "args": ["--from", "flet-cli==1.0.0", "--with", "flet-mcp==1.0.0", "flet", "mcp"],
+      "env": {
+        "FLET_MCP_ENABLE_EXAMPLES": "1",
+        "FLET_MCP_ENABLE_CLI": "1"
+      }
+    }
+  }
+}

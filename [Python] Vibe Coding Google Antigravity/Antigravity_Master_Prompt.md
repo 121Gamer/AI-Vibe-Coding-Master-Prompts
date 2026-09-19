@@ -40,7 +40,12 @@
    ```
 3. **Mechanical Guardrails:**
    * Configure `pyproject.toml` with strict Ruff rules and Mypy.
-4. **Autonomous Workflows:**
+4. **Choose the UI Track (record it in `.ai/CONTEXT.md`):**
+   * Multi-user browser portal → Flask/FastAPI + Waitress (the scaffold above).
+   * Single-user Windows tool with forms, progress and a Stop button → **Flet 1.0 desktop**. Copy `scaffolds/flet-desktop/`, follow `.ai/MODULE_FLET_UI.md` (rules F1–F10, ADR-001), and use the `flet` MCP server for every Flet API lookup.
+   * Unattended/scheduled job → no UI: a `.bat` launcher plus a report file.
+   * Consumer mobile app with Firebase → wrong vault; use the Node.js/Expo Antigravity vault.
+5. **Autonomous Workflows:**
    * Support `/init`, `/check-drift`, and `/finish` macro workflows.
 
 ---

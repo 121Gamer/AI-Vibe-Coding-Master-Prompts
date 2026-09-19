@@ -11,6 +11,7 @@
 * **Runtime:** Python 3.11 or 3.12 (64-bit).
 * **Environment Tool:** `uv` or standard venv stored in centralized external path (avoiding OneDrive sync overhead).
 * **Web Framework:** Flask (Modular Blueprints) or FastAPI.
+* **Desktop UI (optional track):** Flet **1.0.0**, following `.ai/MODULE_FLET_UI.md` (ADR-001). All `flet*` packages and `flet-mcp` are pinned to the same version. Starter: `scaffolds/flet-desktop/`.
 * **WSGI Production Server:** Waitress (Windows Server native, NSSM service wrapper).
 * **Validation & Schemas:** Pydantic v2 (Runtime validation for all external boundaries).
 * **Database & Persistence:** SQLite (WAL mode) / PostgreSQL via SQLAlchemy Core/ORM with Repository Pattern.
@@ -50,6 +51,8 @@ src/
     └── errors.py         # Domain-specific exceptions
 ```
 
+**Flet desktop track:** `src/web/` is replaced by `src/ui/` (DUMB VIEWS, same contract as controllers). `src/main.py` is the composition root, and `src/` is the packaged app root, so imports drop the `src.` prefix. The full layout is in `.ai/MODULE_FLET_UI.md` §2.
+
 ---
 
 ## **3. 🚫 THE "ANTI-DRIFT" RULES**
@@ -81,6 +84,12 @@ All database operations must be wrapped in atomic transaction contexts. Avoid lo
 ### **Rule #8: Conventional Commits (The Version Contract)**
 All commits follow Conventional Commits (`feat:`, `fix:`, `chore:`). Version numbers are derived, never hand-edited.
 
+### **Rule #9: UI Never Blocks (Flet track)**
+In Flet 1.0 every event handler runs on a single asyncio loop. Handlers only read and set control properties. Anything that waits (network, disk, COM, pandas) runs in `page.run_thread(...)`, and the worker calls `page.update()` itself. COM objects are created and used inside the worker thread only, after `pythoncom.CoInitialize()`. See `.ai/MODULE_FLET_UI.md` rules F2–F4.
+
+### **Rule #10: Verify UI APIs Against the MCP (Flet track)**
+Never write Flet code from memory. Query the project's `flet` MCP server (`get_api`, `search_examples`, `get_example`) first. Flet 1.0 renamed or removed most of the 0.2x API that models were trained on.
+
 ---
 
 ## **4. 🤖 AI BEHAVIORAL INSTRUCTIONS (KARPATHY PRINCIPLES)**
@@ -89,3 +98,4 @@ All commits follow Conventional Commits (`feat:`, `fix:`, `chore:`). Version num
 2. **Surgical Changes:** Modify only the necessary functions or files. Match the existing codebase style.
 3. **Simplicity First:** Write readable, idiomatic Python. Avoid premature abstraction layers for one-off tasks.
 4. **Goal-Driven Testing:** Every use-case must have an accompanying unit test in `tests/` with verifiable assertions.
+5. **Plan Mirroring & Persistence (Dual-Write):** Whenever generating or updating an implementation plan (`implementation_plan.md`) or walkthrough (`walkthrough.md`) for the IDE Planning Mode, always write to `<appDataDir>\brain\<conversation-id>/` to satisfy the IDE's interactive UI review modal, AND simultaneously mirror/copy a permanent copy into `.ai/plans/` (e.g. `.ai/plans/implementation_plan.md` or `.ai/plans/walkthrough.md`) in the workspace. This ensures plans are committed to Git, shared across the AI Fleet (Claude, Hermes, Gemini), and never lost across sessions.
